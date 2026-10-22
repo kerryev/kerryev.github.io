@@ -76,7 +76,24 @@
       dot.classList.toggle('active', idx === prevIdx);
     });
   };
-  
+
+  // Swipe left/right on any carousel (phones)
+  let swipeStart = null;
+  document.addEventListener('touchstart', (e) => {
+    const container = e.target.closest('.carousel-container');
+    swipeStart = container ? { container, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!swipeStart) return;
+    const dx = e.changedTouches[0].clientX - swipeStart.x;
+    const dy = e.changedTouches[0].clientY - swipeStart.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      const btn = swipeStart.container.querySelector(dx < 0 ? '.carousel-next' : '.carousel-prev');
+      if (btn) (dx < 0 ? carouselNext : carouselPrev)(btn);
+    }
+    swipeStart = null;
+  });
+
   function renderProjectDetail() {
     const params = new URLSearchParams(window.location.search);
     const projectId = params.get("id");
@@ -209,8 +226,8 @@
                         </div>
                       `).join("")}
                     </div>
-                    <button class="carousel-prev" onclick="carouselPrev(this)">❮</button>
-                    <button class="carousel-next" onclick="carouselNext(this)">❯</button>
+                    <button class="carousel-prev" aria-label="Previous photo" onclick="carouselPrev(this)">❮</button>
+                    <button class="carousel-next" aria-label="Next photo" onclick="carouselNext(this)">❯</button>
                     <div class="carousel-dots">
                       ${section.photos.map((_, idx) => `
                         <span class="dot ${idx === 0 ? 'active' : ''}"></span>
@@ -307,8 +324,8 @@
                           </div>
                         `).join("")}
                       </div>
-                      <button class="carousel-prev" onclick="carouselPrev(this)">❮</button>
-                      <button class="carousel-next" onclick="carouselNext(this)">❯</button>
+                      <button class="carousel-prev" aria-label="Previous photo" onclick="carouselPrev(this)">❮</button>
+                      <button class="carousel-next" aria-label="Next photo" onclick="carouselNext(this)">❯</button>
                       <div class="carousel-dots">
                         ${section.leftPhotos.map((_, idx) => `
                           <span class="dot ${idx === 0 ? 'active' : ''}"></span>
@@ -329,8 +346,8 @@
                           </div>
                         `).join("")}
                       </div>
-                      <button class="carousel-prev" onclick="carouselPrev(this)">❮</button>
-                      <button class="carousel-next" onclick="carouselNext(this)">❯</button>
+                      <button class="carousel-prev" aria-label="Previous photo" onclick="carouselPrev(this)">❮</button>
+                      <button class="carousel-next" aria-label="Next photo" onclick="carouselNext(this)">❯</button>
                       <div class="carousel-dots">
                         ${section.rightPhotos.map((_, idx) => `
                           <span class="dot ${idx === 0 ? 'active' : ''}"></span>
@@ -355,8 +372,8 @@
                           </div>
                         `).join("")}
                       </div>
-                      <button class="carousel-prev" onclick="carouselPrev(this)">❮</button>
-                      <button class="carousel-next" onclick="carouselNext(this)">❯</button>
+                      <button class="carousel-prev" aria-label="Previous photo" onclick="carouselPrev(this)">❮</button>
+                      <button class="carousel-next" aria-label="Next photo" onclick="carouselNext(this)">❯</button>
                       <div class="carousel-dots">
                         ${section.photos.map((_, idx) => `
                           <span class="dot ${idx === 0 ? 'active' : ''}"></span>

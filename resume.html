@@ -64,13 +64,20 @@
   function renderPage(num) {
     rendering = true;
     pdfDoc.getPage(num).then(page => {
-      const containerWidth = canvasWrap.clientWidth;
+      // Fit the page to the wrap's content box, rendered at device pixel
+      // density so text stays sharp on phones/retina screens.
+      const wrapStyle = getComputedStyle(canvasWrap);
+      const containerWidth = canvasWrap.clientWidth
+        - parseFloat(wrapStyle.paddingLeft) - parseFloat(wrapStyle.paddingRight);
+      const dpr = window.devicePixelRatio || 1;
       const unscaledViewport = page.getViewport({ scale: 1 });
-      const scale = containerWidth / unscaledViewport.width;
+      const scale = (containerWidth / unscaledViewport.width) * dpr;
       const viewport = page.getViewport({ scale });
 
       canvas.width = viewport.width;
       canvas.height = viewport.height;
+      canvas.style.width = `${viewport.width / dpr}px`;
+      canvas.style.height = `${viewport.height / dpr}px`;
 
       const renderTask = page.render({ canvasContext: ctx, viewport });
       renderTask.promise.then(() => {
@@ -92,6 +99,18 @@
     if (rendering || !pdfDoc || currentPage >= pdfDoc.numPages) return;
     currentPage++;
     renderPage(currentPage);
+  });
+
+  // Re-fit when the screen size changes (e.g. rotating a phone)
+  let resizeTimer;
+  let lastWidth = canvasWrap.clientWidth;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!pdfDoc || rendering || canvasWrap.clientWidth === lastWidth) return;
+      lastWidth = canvasWrap.clientWidth;
+      renderPage(currentPage);
+    }, 200);
   });
 
   pdfjsLib.getDocument(pdfUrl).promise.then(doc => {

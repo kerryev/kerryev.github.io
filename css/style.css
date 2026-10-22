@@ -1721,4 +1721,151 @@ main.project-detail-page {
   .nav-button {
     width: 100%;
   }
+
+  .three-column-grid.wide-first {
+    grid-template-columns: 1fr;
+  }
+
+  .column-photo-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Mobile / small screens
+   --------------------------------------------------------------------- */
+
+/* Grid/flex children default to min-width:auto, which lets wide content
+   (tables, long words) push a column past the screen edge. */
+.home-grid > *,
+.split-content > *,
+.iteration-grid > *,
+.three-column-grid > *,
+.two-photo-grid > *,
+.two-column-slideshow-content > *,
+.results-split-content > *,
+.format1-hero-intro-row > * {
+  min-width: 0;
+}
+
+.results-table-card {
+  overflow-x: auto;
+}
+
+.carousel-container {
+  touch-action: pan-y;
+}
+
+@media (max-width: 960px) {
+  .two-column-slideshow-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  html { -webkit-text-size-adjust: 100%; }
+
+  .site-header {
+    padding: 24px 16px 18px;
+  }
+
+  .site-title {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+  .site-title .wip {
+    display: block;
+    font-size: 1.05rem;
+    margin-top: 4px;
+  }
+
+  .site-nav {
+    gap: 4px 18px;
+  }
+  .site-nav a {
+    padding: 8px 0;
+  }
+
+  main {
+    padding: 20px 16px 48px;
+  }
+
+  .site-footer {
+    padding: 18px 16px 32px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .profile-photo-wrap img {
+    min-height: 0;
+  }
+
+  /* project pages: less nested padding so text gets the width */
+  .format1-intro,
+  .format1-section,
+  .split-text,
+  .column-width-narrow,
+  .iteration-text,
+  .slideshow-column,
+  .text-column,
+  .column-item,
+  .results-table-card,
+  .results-notes-card {
+    padding: 16px;
+  }
+  .format1-section.section-title-divider {
+    padding: 14px 16px;
+  }
+  .format1-section.section-title-divider h2 {
+    font-size: 1.25rem;
+  }
+  .detail-title {
+    font-size: 1.5rem;
+  }
+
+  .column-photo.large {
+    height: 240px;
+  }
+
+  /* fixed-height "contain" photos get wider than the screen; stack them */
+  .column-photo-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .column-photo-auto,
+  .column-photo-row .column-photo-auto {
+    width: 100%;
+    height: auto;
+  }
+  .column-photo-auto img {
+    width: 100%;
+    height: auto;
+  }
+
+  .carousel-prev,
+  .carousel-next {
+    padding: 12px 14px;
+  }
+
+  .timeline-content {
+    padding-left: 18px;
+    padding-bottom: 28px;
+  }
+  .entry-company {
+    font-size: 1.15rem;
+  }
+
+  .resume-toolbar {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  .resume-canvas-wrap {
+    padding: 8px;
+  }
+  .document-link {
+    display: block;
+    text-align: center;
+  }
 }
