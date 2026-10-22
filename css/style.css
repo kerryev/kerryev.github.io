@@ -1779,11 +1779,39 @@ main.project-detail-page {
     margin-top: 4px;
   }
 
+  /* nav becomes a vertical stack of outlined buttons */
   .site-nav {
-    gap: 4px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
   }
-  .site-nav a {
-    padding: 8px 0;
+  .site-nav a,
+  .site-nav .plain-link {
+    display: block;
+    padding: 12px 14px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .site-nav a::after {
+    content: '→';
+    float: right;
+    color: var(--text-tertiary);
+  }
+  .site-nav a[target="_blank"]::after,
+  .site-nav a[href^="mailto:"]::after {
+    content: '↗';
+  }
+  .site-nav a:hover,
+  .site-nav a.active {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    background: rgba(161, 204, 231, 0.08);
+  }
+  .site-nav a.active::after {
+    color: var(--accent-blue);
   }
 
   main {

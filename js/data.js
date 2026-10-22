@@ -22,7 +22,7 @@ const SITE = {
     name: "Evan Kerr",
     role: "MechE Student",
     wip: "",
-    lastUpdated: "September 2026",
+    lastUpdated: "October 2026",
     resumePdf: "pdf/EK_Resume.pdf?v=2026-09-23",
     linkedin: "https://linkedin.com/in/evankerr10",
     email: "evankerr10@gmail.com",
