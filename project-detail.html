@@ -14,7 +14,7 @@
 <main class="project-detail-page">
   <div class="project-nav project-nav-top">
     <button id="prev-project-top" class="nav-button">← Previous Project</button>
-    <a href="portfolio.html" class="back-link">Back to Project Portfolio Gallery</a>
+    <a href="index.html#portfolio" class="back-link">Back to Project Portfolio Gallery</a>
     <button id="next-project-top" class="nav-button">Next Project →</button>
   </div>
 
@@ -22,7 +22,7 @@
 
   <div class="project-nav">
     <button id="prev-project" class="nav-button">← Previous Project</button>
-    <a href="portfolio.html" class="back-link">Back to Project Portfolio Gallery</a>
+    <a href="index.html#portfolio" class="back-link">Back to Project Portfolio Gallery</a>
     <button id="next-project" class="nav-button">Next Project →</button>
   </div>
 </main>
@@ -99,13 +99,13 @@
     const projectId = params.get("id");
     
     if (!projectId) {
-      window.location.href = "portfolio.html";
+      window.location.href = "index.html#portfolio";
       return;
     }
     
     const project = SITE.projects.find(p => p.id === projectId);
     if (!project) {
-      window.location.href = "portfolio.html";
+      window.location.href = "index.html#portfolio";
       return;
     }
     
@@ -237,12 +237,12 @@
                 </div>
               </div>
             `;
-          case "threeColumn":
-            return `
-              <div class="format1-section three-column-section">
-                ${section.title ? `<h3>${section.title}</h3>` : ""}
-                <div class="three-column-grid cols-${section.columns.length} ${section.wideFirstColumn ? "wide-first" : ""}">
-                  ${section.columns.map(col => {
+          case "threeColumn": {
+            // a column with `cards` renders as a stack of separate cards
+            const renderCol = col => {
+                    if (col.cards) {
+                      return `<div class="column-item-stack">${col.cards.map(renderCol).join("")}</div>`;
+                    }
                     if (col.link) {
                       return `
                     <div class="column-item column-item-link">
@@ -265,20 +265,30 @@
                       ? `<div class="column-photo-row">${col.photos.map(p => `<div class="column-photo ${section.photoHeight || ""} ${p.contain ? "column-photo-auto" : ""}"><img src="${p.src}" alt="${p.alt}" style="${p.contain ? "object-fit: contain;" : ""}"></div>`).join("")}</div>`
                       : col.photo ? `<div class="column-photo ${section.photoHeight || ""} ${col.photo.contain ? "column-photo-auto" : ""}"><img src="${col.photo.src}" alt="${col.photo.alt}" style="${col.photo.contain ? "object-fit: contain;" : ""}"></div>` : "";
                     const headingHtml = col.bubbleHeading
-                      ? `<div class="column-title-bubble">${col.heading}</div>`
+                      ? `<div class="column-title-bubble ${col.bigHeading ? "large" : ""}">${col.heading}</div>`
                       : `<h4 class="${col.number ? "column-heading-numbered" : ""} ${col.bigHeading ? "column-heading-large" : ""}">${col.number ? `<span class="column-number">${col.number}</span>` : ""}${col.heading}</h4>`;
                     const textHtml = `
+                      ${col.current ? `<div class="current-badge">● Currently working on</div>` : ""}
                       ${headingHtml}
                       ${col.description ? `<p>${col.description}</p>` : ""}
                       ${col.bullets ? `<ul class="bullet-list">${col.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
                       ${col.formula ? `<div class="formula-block"><div class="formula-eq">${col.formula}</div></div>` : ""}
+                      ${col.diagram ? `<div class="column-diagram"><img src="${col.diagram.src}" alt="${col.diagram.alt}"></div>` : ""}
+                      ${col.diagramBullets ? `<ul class="bullet-list">${col.diagramBullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
+                      ${col.result ? `<div class="column-result">✓ ${col.result}</div>` : ""}
+                      ${col.docLink ? `<a href="${col.docLink.href}" class="calculations-link-top column-doc-link" target="_blank" rel="noopener">↓ ${col.docLink.text}</a>` : ""}
                     `;
                     return `
-                    <div class="column-item">
+                    <div class="column-item ${col.current ? "column-item-current" : ""}">
                       ${col.textFirst ? `${textHtml}${photoHtml}` : `${photoHtml}${textHtml}`}
                     </div>
                   `;
-                  }).join("")}
+                  };
+            return `
+              <div class="format1-section three-column-section">
+                ${section.title ? `<h3>${section.title}</h3>` : ""}
+                <div class="three-column-grid cols-${section.columns.length} ${section.wideFirstColumn ? "wide-first" : ""} ${section.slightlyWideFirst ? "wide-first-slight" : ""}">
+                  ${section.columns.map(renderCol).join("")}
                 </div>
                 ${section.skills ? `
                   <div class="section-skills">
@@ -293,6 +303,7 @@
                 ` : ""}
               </div>
             `;
+          }
           case "twoPhotoComparison":
             return `
               <div class="format1-section two-photo-section">
@@ -440,10 +451,11 @@
                   ${fmt.collaboration.note ? `<p class="collab-note">${fmt.collaboration.note}</p>` : ""}
                 </div>
               ` : ""}
-              ${fmt.primaryTheme && fmt.primaryTheme.intro ? `
+              ${fmt.primaryTheme && (fmt.primaryTheme.intro || fmt.primaryTheme.bullets) ? `
                 <div class="format1-intro">
                   <h3 class="intro-title">${fmt.primaryTheme.title || "Project Overview"}</h3>
-                  <p class="intro-text">${fmt.primaryTheme.intro}</p>
+                  ${fmt.primaryTheme.intro ? `<p class="intro-text">${fmt.primaryTheme.intro}</p>` : ""}
+                  ${fmt.primaryTheme.bullets ? `<ul class="bullet-list intro-text">${fmt.primaryTheme.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
                   ${fmt.primaryTheme.role ? `<p class="intro-secondary"><span class="inline-label">My Role:</span> ${fmt.primaryTheme.role}</p>` : ""}
                 </div>
               ` : ""}
@@ -457,7 +469,7 @@
           </div>
 
           <div class="format1-content">
-            <div class="format1-sections">
+            <div class="format1-sections ${fmt.plainSections ? "plain-sections" : ""}">
               ${sectionsHtml}
             </div>
             

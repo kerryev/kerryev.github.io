@@ -6,7 +6,6 @@
    -----------
    • Add a project        -> copy the template object inside PROJECT_TEMPLATE
                               into the `projects` array below, fill it in.
-   • Add a job             -> copy EXPERIENCE_TEMPLATE into `experience`.
    • Change skills/about   -> edit the `about` and `skills` objects.
    • Swap your photo       -> put the image in assets/ and update
                               about.photo below.
@@ -29,14 +28,13 @@ const SITE = {
   },
 
   about: {
-    intro: "Hey all! Welcome to my site! Take a look around.",
     photo: "images/Home Page/evimage.jpg",          // replace this file with your own photo
     photoCaption: "Berchtesgaden, Germany",
     note: "This summer, I travelled to 9 countries on a backpack!",
 
     bullets: [
-      { icon: "", html: '<span class="inline-label">4th-Year</span> Mechanical Engineering Student @ McMaster University' },
-      { icon: "",   html: '<span class="inline-label">GPA: 3.85/4.0</span>, Dean\'s Honours List (x4), Student Senate Scholar (Top 1% Average)' },
+      { icon: "", html: '<span class="inline-label">Final-Year</span> Mechanical Engineering Student @ McMaster University' },
+      { icon: "",   html: '<span class="inline-label">GPA: 10.7/12.0 (3.8/4.0)</span>, Dean\'s Honours List (x4), Student Senate Scholar (Top 1% Average)' },
       { icon: "", html: '<span class="inline-label">20 Months of Co-op</span> in Equipment Design Engineering &amp; Project Management' },
       { icon: "",   html: '<span class="inline-label">MSME Year Rep</span> (McMaster Society of Mechanical Engineers)' },
       { icon: "",   html: '<span class="inline-label">Teaching Assistant</span> – ENG1P13 (CAD, Materials Selection)' },
@@ -228,7 +226,7 @@ const SITE = {
             columns: [
               {
                 heading: "Manufacturing",
-                description: "Machining aluminum plates used to support bearings carrying the pin-spring mechanism.",
+                description: "Machining aluminum plates used to support bushings carrying the pin-spring mechanism.",
                 photo: {
                   src: "images/Conforming Pneumatic End Effector/manufacturing.jpg",
                   alt: "Pneumatic mount with distribution block"
@@ -285,7 +283,7 @@ const SITE = {
       icon: "",
       title: "Wind Tunnel Turbulence Intensity Characterization",
       image: "images/Conforming Pneumatic End Effector/portfolio2.png",
-      tags: ["DOE", "SENSING & DATA ANALYSIS", "AERODYNAMICS"],
+      tags: ["RESEARCH", "DOE", "SENSING & DATA ANALYSIS", "AERODYNAMICS"],
       details: "Conducted a designed experiment (DOE) to characterize turbulence intensity across a wind tunnel test section using an Arduino-based data acquisition setup. Completed data analysis using filtration techniques in MATLAB.",
       link: "",
       format: "format1",
@@ -322,6 +320,56 @@ const SITE = {
               src: "images/Wind Turbulence Intensity Characterization/wind tunnel.png",
               alt: "Wind tunnel turbulence sensing apparatus"
             }
+          },
+          {
+            type: "sectionTitle",
+            title: "Data Acquisition & Sensor Selection"
+          },
+          {
+            type: "threeColumn",
+            slightlyWideFirst: true,   // left column a bit wider (3:2)
+            columns: [
+              {
+                heading: "DAQ Flowchart",
+                bigHeading: true,
+                diagram: {
+                  src: "images/Wind Turbulence Intensity Characterization/daq-flowchart.svg",
+                  alt: "DAQ flowchart: pressure taps to differential sensor, Teensy 4.1 DAQ, .txt log, MATLAB, display"
+                },
+                diagramBullets: [
+                  '<span class="inline-label">Sensing</span> - Dynamic (inflow) and static (atmospheric) pressure are fed to a differential pressure sensor.',
+                  '<span class="inline-label">Acquisition</span> - A Teensy 4.1 reads the analog signal, applies the sensor transfer function, and logs readings to a .txt file.',
+                  '<span class="inline-label">Processing</span> - MATLAB imports the data over USB, applies a low-pass filter (LPF), and converts pressure to velocity.',
+                ]
+              },
+              {
+                // right side: two stacked cards
+                cards: [
+                  {
+                    heading: "Sensor Selection",
+                    bigHeading: true,
+                    bubbleHeading: true,
+                    description: 'Selected the <a href="pdf/spec.pdf" target="_blank" rel="noopener">1INCH-Dx-4V-MINI</a>, a miniature amplified low-pressure differential sensor.',
+                    bullets: [
+                      '<span class="inline-label">Operating Pressure</span>: ±1 inH<sub>2</sub>O (±250 Pa)',
+                      '<span class="inline-label">Nominal Span</span>: 4 V',
+                      '<span class="inline-label">Linearity & Hysteresis Error</span>: δU<sub>lin,hyst</sub> = ±1.24 Pa',
+                    ],
+                  },
+                  {
+                    heading: "Performance Check",
+                    bigHeading: true,
+                    bubbleHeading: true,
+                    description: "Are the lowest pressure readings buried in sensor noise?",
+                    bullets: [
+                      '<span class="inline-label">Lowest Test Speed</span>: 5.5 m/s ≈ 18.53 Pa dynamic pressure',
+                      '<span class="inline-label">Sensor Error</span>: δU<sub>lin,hyst</sub> = ±1.24 Pa',
+                    ],
+                    result: "18.53 Pa ≫ 1.24 Pa (~15× the error band), so even the lowest-speed readings sit well above sensor error.",
+                  }
+                ]
+              }
+            ]
           },
           {
             type: "sectionTitle",
@@ -579,12 +627,72 @@ const SITE = {
     {
       id: "cubesat-tracking-estimation",
       icon: "",
-      title: "Spacecraft Tracking and Estimation Using CubeSat Data",
-      image: "images/Spacecraft Tracking and Estimation Using CubeSat Data/porfolio5.jpg",
-      tags: ["SENSING & DATA ANALYSIS"],
+      title: "Structural-Attitude Coupling in Flexible CubeSAT Control",
+      image: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/Screenshot 2026-10-25 164404.png",
+      tags: ["IN PROGRESS", "RESEARCH", "SENSING & DATA ANALYSIS"],
       summary: "Starting September 2026",
-      details: "Commencing in Fall 2026 in collaboration with the Intelligent and Cognitive Engineering Lab (ICE) at McMaster.",
+      details: "This project involves both the research and experimentation of flexible satellite control systems. My research focuses on the characterization of modal behavior and dynamic response parameters due to the addition of solar panels to a pre-existing CubeSAT design.",
       link: "",
+      format: "format1",
+      format1: {
+        collaboration: {
+          logo: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/Screenshot 2026-10-25 164404.png",
+          logoAlt: "CubeSat on attitude control test platform",
+          partner: "Intelligent and Cognitive Engineering Lab (ICE), McMaster University",
+        },
+        plainSections: true,   // no section numbers or left timeline line
+        primaryTheme: {
+          title: "Project Overview",
+          bullets: [
+            "This project involves both the research and experimentation of flexible satellite control systems.",
+            "My research focuses on the characterization of modal behavior and dynamic response parameters due to the addition of solar panels to a pre-existing CubeSAT design.",
+            "The goal of the project is to determine critical geometric parameters where rigid-body assumptions in active controls can no longer prevent unwanted oscillations due to coupled elastic vibration from the solar panels.",
+          ],
+        },
+        sections: [
+          /* ---- TIMELINE — one column per phase (add/remove up to 3) ---- */
+          {
+            type: "sectionTitle",
+            title: "Research Project Completion Timeline"
+          },
+          {
+            type: "threeColumn",
+            columns: [
+              {
+                number: "01",
+                heading: "Literature Survey",
+                description: "Sept/Oct 2026",
+                bullets: [
+                  'Reviewed the design of the test apparatus (NACS - Nanosatellite Attitude Control System)',
+                  'Researched effects of flexible solar panels on rigid-body control systems',
+                ],
+                docLink: { href: "pdf/survey.pdf", text: "View Literature Survey (PDF)" },
+              },
+              {
+                number: "02",
+                current: true,   // highlights this phase as the one in progress
+                heading: "Experimental Planning & Mounting Design",
+                description: "Oct/Nov 2026",
+                bullets: [
+                  'Designing an adaptive mount for varying panel sizes, based on industry flexible appendage mounting practices',
+                  'Outlining test procedures and shakedowns',
+                  'Identifying system data needed to characterize dynamic response',
+                ]
+              },
+              {
+                number: "03",
+                heading: "Testing & Analysis",
+                description: "Nov/Dec 2026",
+                bullets: [
+                  'Running tests and analysing response data',
+                  'Determining critical geometric parameters',
+                  'Proposing adaptive control methods to improve performance in future iterations',
+                ]
+              }
+            ]
+          },
+        ]
+      }
     },
     /*
     {
@@ -612,54 +720,6 @@ const SITE = {
     },
     */
   ],
-
-  /* -----------------------------------------------------------------
-     WORK EXPERIENCE
-     Replace the bracketed [placeholders] with your real details.
-     Keep entries in reverse-chronological order (most recent first).
-     ----------------------------------------------------------------- */
-  experience: [
-    {
-      dateRange: "May 2024 – August 2025",
-      company: "Hatch Ltd.",
-      role: "Mechanical Engineering Intern - Technologies",
-      skills: ["Autodesk Inventor", "ANSYS (FEA)", "Solid Edge & Teamcenter", "AutoCAD", "Python", "Tolerance Stack-Up Analysis"],
-      bullets: [
-        'Designed & tested sensor fixture equipment for Machine Vision applications in <span class="inline-label">Autodesk Inventor</span>, maintaining calibration resolution of <span class="inline-label">50nm</span>. Verified <span class="inline-label">DFM</span> compliance for <span class="inline-label">10+</span> sheet metal parts with vendors.',
-        'Verified thermal expansion compliance for furnace heat shields using <span class="inline-label">tolerance stack-up analysis</span>, ensuring designed hydraulic equipment service life under high-temperature conditions. Drafted package fabrication & general assembly drawings reviewed in <span class="inline-label">Bluebeam</span>.',
-        'Effectively contributed to the mechanical design of furnace power system structural equipment using <span class="inline-label">Solid Edge</span> and <span class="inline-label">Teamcenter</span>. Verified structural integrity in <span class="inline-label">ANSYS</span>, identifying and re-designing weldment components to reduce critical stresses by <span class="inline-label">35%</span>.',
-        'Evaluated changes in thermal stresses from power system structural refinements in <span class="inline-label">ANSYS</span>, reducing equivalent stresses by <span class="inline-label">12%</span>. Generated 3D thermal-structural models of working 2D furnace models, improving accuracy by reducing expected equivalent stresses by <span class="inline-label">9%</span>.',
-        'Drafted multi-phase steel plant layouts in <span class="inline-label">AutoCAD</span> for a process feasibility study. Integrated design feedback through weekly design reviews, as well as weeklong workshops on site with <span class="inline-label">30+</span> international stakeholders.',
-        'Developed a <span class="inline-label">Python</span>-based probabilistic corrosion model based on NDT inspections, streamlining data entry to reduce setup time by <span class="inline-label">74%</span>. Validated statistical accuracy in <span class="inline-label">MathCAD</span>.',
-        'Actively participated in the Hatch Technologies <span class="inline-label">Health & Safety Committee</span>, coordinating internal planning & monitoring <span class="inline-label">40+</span> key initiatives to identify and mitigate workplace hazards & promote H&S culture within Technologies.',
-        'Prepared & presented in-house safety training content to <span class="inline-label">30+</span> individuals, reviewing site safety planning & incident management procedures, and training & <span class="inline-label">PPE</span> requirements based on <span class="inline-label">OHSA</span> standards.',
-      ],
-    },
-    {
-      dateRange: "May 2023 – August 2023",
-      company: "Ericsson",
-      role: "Project Planner Intern",
-      skills: ["Jira", "Microsoft Project", "Excel", "KPI Dashboards"],
-      bullets: [
-        'Optimized <span class="inline-label">Project Controls</span> workflows for <span class="inline-label">KPI dashboards</span> & QA documentation, directly supporting Engineering Managers in tracking deliverables and maintaining audit-readiness.',
-        'Designed automated workflows and <span class="inline-label">KPI dashboards</span> in <span class="inline-label">Jira</span>, enhancing reporting efficiency and internal documentation processes for project delivery quality.',
-        'Managed data organization for <span class="inline-label">70+</span> ongoing project plans under <span class="inline-label">20+</span> PMs using <span class="inline-label">Microsoft Project</span> and <span class="inline-label">Excel</span>, reducing reporting errors by <span class="inline-label">127%</span>.',
-      ],
-    },
-
-    /* EXPERIENCE_TEMPLATE — copy below this line to add a new job
-    {
-      dateRange: "Month Year – Month Year",
-      company: "Company Name",
-      role: "Role Title",
-      skills: ["Tool 1", "Tool 2"],
-      bullets: [
-        "Bullet one.",
-        "Bullet two.",
-      ],
-    },
-    */
-  ]
 }
 
 /* -----------------------------------------------------------------------
@@ -671,16 +731,18 @@ const SITE = {
    ----------------------------------------------------------------------- */
 const TAG_COLORS = {
   "DESIGN, BUILD & TEST": { bg: "#522019", fg: "#d1d8df" },
-  AUTOMOTIVE:   { bg: "#1e3a52", fg: "#b8d9ed" },
+  AUTOMOTIVE:   { bg: "#1e3a52", fg: "#d1d8df" },
   "ANALYSIS (FEA/CFD)":    { bg: "#24443f", fg: "#d1d8df" },
-  "SENSING & DATA ANALYSIS":   { bg: "#441c2f", fg: "#b8d9ed" },
+  "SENSING & DATA ANALYSIS":   { bg: "#441c2f", fg: "#d1d8df" },
   DOE:       { bg: "#141f2b", fg: "#ffffff" },
-  AERODYNAMICS: { bg: "#1b3a4b", fg: "#b8d9ed" },
+  AERODYNAMICS: { bg: "#1b3a4b", fg: "#d1d8df" },
+  "IN PROGRESS": { bg: "#3a3526", fg: "#e0d8c0" },
+  RESEARCH:     { bg: "#2f2b3a", fg: "#d1d8df" },
 
 };
 
 const FALLBACK_TAG_COLORS = [
-  { bg: "#1e3a52", fg: "#b8d9ed" },
+  { bg: "#1e3a52", fg: "#d1d8df" },
   { bg: "#2d3a47", fg: "#d1d8df" },
   { bg: "#3d4f5f", fg: "#d1d8df" },
 ];

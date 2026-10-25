@@ -1,8 +1,8 @@
 # Evan Kerr — Portfolio Site
 
 A clean, minimalist portfolio site (static HTML/CSS/JS, no build step). Dark
-"blueprint" theme in JetBrains Mono, blue/grey palette, card-based project
-gallery, work experience timeline, and individual project detail pages with
+"blueprint" theme in IBM Plex Mono, grey palette, card-based project
+gallery, and individual project detail pages with
 multiple content layouts.
 
 ## Running it
@@ -23,10 +23,9 @@ then visit `http://localhost:8000`.
 ## File map
 
 ```
-index.html              Home / about page
-portfolio.html          Project gallery
+index.html              Home / about page + project gallery (#portfolio)
+portfolio.html          Redirects to index.html#portfolio (kept for old links)
 project-detail.html     Individual project pages (multiple layout "formats")
-experience.html         Work experience timeline
 resume.html             Resume PDF viewer
 css/style.css           All styling — CSS variables at the top
 js/data.js              ← THE ONLY FILE YOU NEED FOR CONTENT UPDATES
@@ -66,24 +65,6 @@ by clicking the card.
   object with a `sections` array for the full narrative layout used by the
   existing projects — see any current project entry as a reference.
 
-## Adding a work experience entry
-
-Open `js/data.js`, find the `experience` array, and copy the
-`EXPERIENCE_TEMPLATE`-style block in (most recent job first):
-
-```js
-{
-  dateRange: "Month Year – Month Year",
-  company: "Company Name",
-  role: "Role Title",
-  skills: ["Tool 1", "Tool 2"],
-  bullets: [
-    "Bullet one.",
-    "Bullet two.",
-  ],
-},
-```
-
 ## Updating the about / skills section
 
 Same file, `js/data.js`:
@@ -107,7 +88,6 @@ LinkedIn URL, email, and the "Last Updated" date shown on every page.
 
 ## Notes on the design
 
-- Font is JetBrains Mono throughout (loaded from Google Fonts) — chosen
-  to read as technical/drafting rather than a generic sans-serif.
+- Font is IBM Plex Mono throughout (loaded from Google Fonts).
 - Colors all live as CSS variables at the top of `css/style.css` if you
   want to retheme later.

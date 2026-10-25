@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" font-family="IBM Plex Mono, Consolas, Menlo, monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box   { fill: #222222; stroke: #5a5a5a; stroke-width: 1.5; }
+    .node  { fill: #2a2a2a; stroke: #8c8c8c; stroke-width: 1.5; }
+    .flow  { fill: none; stroke: #9a9a9a; stroke-width: 1.6; marker-end: url(#arrow); }
+    .line  { fill: none; stroke: #9a9a9a; stroke-width: 1.6; }
+    .t     { fill: #e8e8e8; font-size: 18px; text-anchor: middle; dominant-baseline: middle; }
+    .t-sub { fill: #a0a0a0; font-size: 14px; text-anchor: middle; dominant-baseline: middle; }
+    .lbl   { fill: #a0a0a0; font-size: 14px; font-style: italic; }
+  </style>
+
+  <!-- environment, split into the two pressure taps -->
+  <circle class="node" cx="48" cy="130" r="42"/>
+  <text class="t" x="48" y="130">Enviro</text>
+  <path class="line" d="M90,130 H100"/>
+  <path class="flow" d="M100,130 V77 H112"/>
+  <path class="flow" d="M100,130 V183 H112"/>
+
+  <rect class="box" x="112" y="52" width="170" height="50" rx="4"/>
+  <text class="t" x="197" y="77">P<tspan font-size="13" dy="5">dyn</tspan><tspan dy="-5"> (Inflow)</tspan></text>
+
+  <rect class="box" x="112" y="158" width="170" height="50" rx="4"/>
+  <text class="t" x="197" y="183">P<tspan font-size="13" dy="5">s</tspan><tspan dy="-5"> (Atm)</tspan></text>
+
+  <!-- both taps into the differential sensor -->
+  <path class="flow" d="M282,77 H318"/>
+  <path class="flow" d="M282,183 H298 V100 H318"/>
+
+  <rect class="box" x="318" y="50" width="160" height="64" rx="4"/>
+  <text class="t" x="398" y="73">Sensor</text>
+  <text class="t-sub" x="398" y="96">(Differential)</text>
+
+  <!-- analog signal down to the DAQ, powered separately -->
+  <path class="flow" d="M478,82 H600 V158"/>
+  <text class="lbl" x="610" y="114">Analog</text>
+  <text class="lbl" x="610" y="131">signal</text>
+
+  <rect class="box" x="318" y="164" width="160" height="50" rx="4"/>
+  <text class="t" x="398" y="189">Power Supply</text>
+  <path class="flow" d="M478,189 H520"/>
+
+  <rect class="box" x="520" y="158" width="160" height="64" rx="4"/>
+  <text class="t" x="600" y="181">DAQ</text>
+  <text class="t-sub" x="600" y="204">(Teensy 4.1)</text>
+
+  <!-- logging + processing -->
+  <path class="flow" d="M600,222 V302 H498"/>
+  <text class="lbl" x="610" y="252">Transfer</text>
+  <text class="lbl" x="610" y="269">function</text>
+
+  <rect class="box" x="388" y="278" width="110" height="48" rx="4"/>
+  <text class="t" x="443" y="302">.txt</text>
+
+  <path class="flow" d="M388,302 H318"/>
+  <text class="lbl" x="338" y="292">USB</text>
+
+  <rect class="box" x="178" y="278" width="140" height="48" rx="4"/>
+  <text class="t" x="248" y="302">MATLAB</text>
+
+  <path class="flow" d="M178,302 H96"/>
+  <text class="lbl" x="122" y="292">LPF</text>
+  <text class="lbl" x="104" y="348">Pressure → velocity</text>
+
+  <circle class="node" cx="52" cy="302" r="44"/>
+  <text class="t" x="52" y="302">Display</text>
+</svg>

@@ -9,8 +9,7 @@ function renderHeader(activePage) {
   if (!mount) return;
   const nav = [
     { href: "index.html", icon: "", label: "Home", key: "home" },
-    { href: "portfolio.html", icon: "", label: "Project Portfolio", key: "portfolio" },
-    { href: "experience.html", icon: "", label: "Work Experience", key: "experience" },
+    { href: "index.html#portfolio", icon: "", label: "Project Portfolio", key: "portfolio" },
     { href: "resume.html", icon: "", label: "Resume", key: "resume" },
     { href: SITE.meta.linkedin, icon: "", label: "LinkedIn", key: "linkedin", plain: true },
     { href: "mailto:" + SITE.meta.email, icon: "", label: "Email Me", key: "email", plain: true },
@@ -18,7 +17,7 @@ function renderHeader(activePage) {
 
   mount.innerHTML = `
     <header class="site-header">
-      <h1 class="site-title">⚙ ${SITE.meta.name} <span class="wip">| ${SITE.meta.role} ${SITE.meta.wip}</span></h1>
+      <h1 class="site-title">⚙ ${SITE.meta.name} <span class="wip">| ${SITE.meta.role}${SITE.meta.wip ? " " + SITE.meta.wip : ""}</span></h1>
       <nav class="site-nav" aria-label="Primary">
         ${nav.map(item => `
           <a href="${item.href}"
@@ -48,7 +47,6 @@ function renderFooter() {
 function renderHome() {
   const a = SITE.about;
 
-  document.getElementById("intro-quote").textContent = a.intro;
   const photoEl = document.getElementById("profile-photo");
   photoEl.src = a.photo;
   photoEl.alt = a.photoCaption;
@@ -127,37 +125,4 @@ function renderPortfolio() {
 
   grid.innerHTML = "";
   SITE.projects.forEach(p => grid.appendChild(cardEl(p)));
-}
-
-/* ------------------------------ EXPERIENCE ------------------------------ */
-
-function escapePlaceholders(text) {
-  // wraps [bracketed placeholders] in a muted span so unfilled template
-  // text is visually distinct from real content
-  return text.replace(/(\[[^\]]+\])/g, '<span class="placeholder-token">$1</span>');
-}
-
-function renderExperience() {
-  const mount = document.getElementById("experience-mount");
-  mount.innerHTML = SITE.experience.map(job => `
-    <div class="timeline-item">
-      <div class="timeline-date">${job.dateRange}</div>
-      <div class="timeline-content">
-        <span class="timeline-dot"></span>
-        <div class="entry-company">${escapePlaceholders(job.company)}</div>
-        <div class="entry-role">${escapePlaceholders(job.role)}</div>
-        ${job.skills ? `
-          <div class="entry-skills tag-row">
-            ${job.skills.map(skill => {
-              const c = colorForTag(skill);
-              return `<span class="tag-pill" style="background-color: ${c.bg}; color: ${c.fg}">${skill}</span>`;
-            }).join("")}
-          </div>
-        ` : ""}
-        <ul class="entry-bullets">
-          ${job.bullets.map(b => `<li>${escapePlaceholders(b)}</li>`).join("")}
-        </ul>
-      </div>
-    </div>
-  `).join("");
 }
