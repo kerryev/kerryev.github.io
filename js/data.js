@@ -21,7 +21,7 @@ const SITE = {
     name: "Evan Kerr",
     role: "MechE Student",
     wip: "",
-    lastUpdated: "October 2026",
+    lastUpdated: "November 2026",
     resumePdf: "pdf/EK_Resume.pdf?v=2026-09-23",
     linkedin: "https://linkedin.com/in/evankerr10",
     email: "evankerr10@gmail.com",
@@ -640,7 +640,6 @@ const SITE = {
           logoAlt: "CubeSat on attitude control test platform",
           partner: "Intelligent and Cognitive Engineering Lab (ICE), McMaster University",
         },
-        plainSections: true,   // no section numbers or left timeline line
         primaryTheme: {
           title: "Project Overview",
           bullets: [
@@ -653,10 +652,12 @@ const SITE = {
           /* ---- TIMELINE — one column per phase (add/remove up to 3) ---- */
           {
             type: "sectionTitle",
-            title: "Research Project Completion Timeline"
+            title: "Research Project Completion Timeline",
+            noNumber: true   // overview, not one of the numbered phases
           },
           {
             type: "threeColumn",
+            popup: true,   // click a phase to open its details in a pop-up
             columns: [
               {
                 number: "01",
@@ -666,12 +667,12 @@ const SITE = {
                   'Reviewed the design of the test apparatus (NACS - Nanosatellite Attitude Control System)',
                   'Researched effects of flexible solar panels on rigid-body control systems',
                 ],
-                docLink: { href: "pdf/survey.pdf", text: "View Literature Survey (PDF)" },
+                docLink: { href: "pdf/survey_final.pdf", text: "View Literature Survey (PDF)" },
               },
               {
                 number: "02",
                 current: true,   // highlights this phase as the one in progress
-                heading: "Experimental Planning & Mounting Design",
+                heading: "Mounting Design",
                 description: "Oct/Nov 2026",
                 bullets: [
                   'Designing an adaptive mount for varying panel sizes, based on industry flexible appendage mounting practices',
@@ -687,6 +688,127 @@ const SITE = {
                   'Running tests and analysing response data',
                   'Determining critical geometric parameters',
                   'Proposing adaptive control methods to improve performance in future iterations',
+                ]
+              }
+            ]
+          },
+
+          /* ---- 1. LIT SURVEY RESULTS: SYSTEM ID & CONTROL ARCHITECTURE ---- */
+          {
+            type: "sectionTitle",
+            title: "Offline Parameter Identification Modeling Workflow & Closed-Loop Design Integration - Results of Literature Survey",
+            number: "1."   // matches timeline phase 01
+          },
+          {
+            type: "threeColumn",
+            flat: true,   // no inner card boxes
+            // overview text, shown in a drop-down at the top of this section
+            introDropdown: "Section Overview",
+            introLink: { href: "pdf/survey_final.pdf", text: "View Literature Survey (PDF)" },   // box to the left of the overview
+            intro: "This section outlines both offline and closed-loop methods for flexible satellite control as outlined in my literature survey (link above). Offline, open-loop tests are used to determine dynamic parameters corresponding to both the rigid components of the design (the base of the CubeSAT), and flexible components (solar panels). Researched closed-loop control methods include the SMC (Sliding Mode Controller), RBFNN (Radial Basis Function Neural Network) to model non-linear system dynamics and disturbance torques. These methods communicate with the reaction wheel to adjust the satellite attitude setpoint and prevent oscillation.",
+            columns: [
+              {
+                // full width so the chart is large enough to read
+                heading: "Identification & Control Flowchart",
+                bigHeading: true,
+                diagram: {
+                  src: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/control-flowchart.svg",
+                  alt: "Flowchart: open-loop test data identified offline with RLS and OKID/ERA into a rigid-flexible state-space model, used to design the closed-loop SMC/RBFNN attitude controller"
+                },
+              }
+            ]
+          },
+
+          /* ---- MOUNTING DESIGN CONCEPTS ---- */
+          {
+            type: "sectionTitle",
+            title: "Mounting Design Concepts",
+            number: "2.1"   // under timeline phase 02
+          },
+          {
+            type: "threeColumn",
+            gridColumns: "1fr 1.6fr",   // narrow left stack, larger sketch on the right
+            stretchLastCard: true,   // requirements card fills down to the sketch's bottom
+            columns: [
+              {
+                // left side: main idea sketch above the requirements
+                cards: [
+                  {
+                    photoCard: {
+                      src: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/conceptsketch2.png",
+                      alt: "Main idea sketch: panel mounts must adjust to plate width and thickness"
+                    }
+                  },
+                  {
+                    heading: "Design Requirements",
+                    bigHeading: true,
+                    bubbleHeading: true,
+                    bullets: [
+                      '<span class="inline-label">Fixed at the end only</span> - The panel is held only at its end so its flexibility can be assessed.',
+                      '<span class="inline-label">Adjustable</span> - Mounts must adapt to different panel widths and thicknesses.',
+                      '<span class="inline-label">Easily replaceable</span> - Panels are swapped often across many tests with varied plate dimensions and thicknesses.',
+                      '<span class="inline-label">3D printable</span>',
+                    ]
+                  }
+                ]
+              },
+              {
+                // right side: shown at full column width
+                photoCard: {
+                  src: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/conceptsketch1.png",
+                  alt: "Design concepts: idea 1 horizontal slot with C-clamp, idea 2 vertical slot (selected)"
+                }
+              }
+            ]
+          },
+
+          /* ---- FINAL MOUNTING DESIGN ---- */
+          {
+            type: "sectionTitle",
+            title: "Final Mounting Design",
+            number: "2.2"
+          },
+          {
+            type: "threeColumn",
+            columns: [
+              {
+                // left side: slideshow of the two renders
+                slideshow: [
+                  {
+                    src: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/finaldesign1.png",
+                    alt: "Final mount render with truss supports and fastened panel"
+                  },
+                  {
+                    src: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/finaldesign2.png",
+                    alt: "Section view of the bolted panel stack through the vertical slot"
+                  }
+                ]
+              },
+              {
+                // right side: justification, updates, and drawing link
+                cards: [
+                  {
+                    heading: "Why This Concept?",
+                    bigHeading: true,
+                    bubbleHeading: true,
+                    bullets: [
+                      '<span class="inline-label">Simple & cost efficient</span> - All materials are available in-house.',
+                      '<span class="inline-label">Fits the mounting area</span> - A horizontal slot was difficult to implement in the thin mounting area, so the vertical slot works much better.',
+                    ],
+                  },
+                  {
+                    heading: "Additional Design Updates",
+                    bigHeading: true,
+                    bubbleHeading: true,
+                    bullets: [
+                      '<span class="inline-label">Truss design</span> - Lowers print time and mass while maintaining strength.',
+                      '<span class="inline-label">Flange</span> - Stabilizes the panel while it is being fastened in.',
+                      '<span class="inline-label">Wider slot</span> - Accounts for the high tolerances of laser-cut acrylic.',
+                    ],
+                  },
+                  {
+                    link: { href: "", text: "View Engineering Drawing" }   // TODO: add drawing PDF path
+                  }
                 ]
               }
             ]

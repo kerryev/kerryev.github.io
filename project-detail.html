@@ -133,7 +133,7 @@
           case "sectionTitle":
             return `
               <div class="format1-section section-title-divider">
-                <h2>${section.title}</h2>
+                <h2 class="${section.noNumber ? "no-number" : ""}" ${section.number ? `data-number="${section.number}"` : ""}>${section.title}</h2>
               </div>
             `;
           case "text":
@@ -244,9 +244,62 @@
                       return `<div class="column-item-stack">${col.cards.map(renderCol).join("")}</div>`;
                     }
                     if (col.link) {
+                      // no href yet = placeholder button that goes nowhere
+                      const linkHref = col.link.href || fmt.reportLink;
+                      const linkAttrs = linkHref
+                        ? `href="${linkHref}" target="_blank" rel="noopener"`
+                        : `href="#" onclick="return false;" aria-disabled="true"`;
                       return `
                     <div class="column-item column-item-link">
-                      <a href="${col.link.href || fmt.reportLink || "#"}" class="document-link" target="_blank" rel="noopener">↓ ${col.link.text}</a>
+                      <a ${linkAttrs} class="document-link">↓ ${col.link.text}</a>
+                    </div>
+                  `;
+                    }
+                    // photo-only card, image shown at its natural aspect ratio
+                    if (col.photoCard) {
+                      return `<div class="column-photo-card ${col.photoCard.fill ? "fill" : "natural"}"><img src="${col.photoCard.src}" alt="${col.photoCard.alt}"></div>`;
+                    }
+                    // slideshow that fills the column height
+                    if (col.slideshow) {
+                      return `
+                    <div class="carousel-container column-carousel">
+                      <div class="carousel-slides">
+                        ${col.slideshow.map((photo, idx) => `
+                          <div class="carousel-slide ${idx === 0 ? 'active' : ''}">
+                            <img src="${photo.src}" alt="${photo.alt}">
+                          </div>
+                        `).join("")}
+                      </div>
+                      <button class="carousel-prev" aria-label="Previous photo" onclick="carouselPrev(this)">❮</button>
+                      <button class="carousel-next" aria-label="Next photo" onclick="carouselNext(this)">❯</button>
+                      <div class="carousel-dots">
+                        ${col.slideshow.map((_, idx) => `
+                          <span class="dot ${idx === 0 ? 'active' : ''}"></span>
+                        `).join("")}
+                      </div>
+                    </div>
+                  `;
+                    }
+                    // pop-up card: heading + date shown, details open in a modal on click
+                    if (section.popup) {
+                      const titleHtml = `<h4 class="${col.number ? "column-heading-numbered" : ""}">${col.number ? `<span class="column-number">${col.number}</span>` : ""}${col.heading}</h4>`;
+                      return `
+                    <div class="column-item column-item-popup ${col.current ? "column-item-current" : ""}">
+                      <button type="button" class="popup-trigger" onclick="this.nextElementSibling.showModal()">
+                        ${col.current ? `<div class="current-badge">● Currently working on</div>` : ""}
+                        ${titleHtml}
+                        ${col.description ? `<p>${col.description}</p>` : ""}
+                        <span class="popup-hint">View details +</span>
+                      </button>
+                      <dialog class="popup-dialog" onclick="if (event.target === this) this.close()">
+                        <div class="popup-body">
+                          <button type="button" class="popup-close" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
+                          ${titleHtml}
+                          ${col.description ? `<p class="popup-date">${col.description}</p>` : ""}
+                          ${col.bullets ? `<ul class="bullet-list">${col.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
+                          ${col.docLink ? `<a href="${col.docLink.href}" class="calculations-link-top column-doc-link" target="_blank" rel="noopener">↓ ${col.docLink.text}</a>` : ""}
+                        </div>
+                      </dialog>
                     </div>
                   `;
                     }
@@ -285,9 +338,25 @@
                   `;
                   };
             return `
-              <div class="format1-section three-column-section">
+              <div class="format1-section three-column-section ${section.flat ? "flat" : ""} ${section.stretchLastCard ? "stretch-last-card" : ""}">
                 ${section.title ? `<h3>${section.title}</h3>` : ""}
-                <div class="three-column-grid cols-${section.columns.length} ${section.wideFirstColumn ? "wide-first" : ""} ${section.slightlyWideFirst ? "wide-first-slight" : ""}">
+                ${section.intro && section.introDropdown ? `
+                  <div class="intro-row">
+                  ${section.introLink ? `
+                    <div class="intro-link-box">
+                      <a href="${section.introLink.href}" class="document-link" target="_blank" rel="noopener">↓ ${section.introLink.text}</a>
+                    </div>
+                  ` : ""}
+                  <details class="intro-dropdown">
+                    <summary>
+                      <span class="intro-label">${section.introDropdown}</span>
+                      <span class="section-description intro-preview">${section.intro}</span>
+                      <span class="intro-more"></span>
+                    </summary>
+                  </details>
+                  </div>
+                ` : section.intro ? `<p class="section-description">${section.intro}</p>` : ""}
+                <div class="three-column-grid cols-${section.columns.length} ${section.wideFirstColumn ? "wide-first" : ""} ${section.slightlyWideFirst ? "wide-first-slight" : ""} ${section.gridColumns ? "custom-cols" : ""}" ${section.gridColumns ? `style="--grid-cols: ${section.gridColumns}"` : ""}>
                   ${section.columns.map(renderCol).join("")}
                 </div>
                 ${section.skills ? `

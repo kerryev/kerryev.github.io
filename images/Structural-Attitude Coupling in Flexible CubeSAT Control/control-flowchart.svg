@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="IBM Plex Mono, Consolas, Menlo, monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a9a"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box   { fill: #222222; stroke: #5a5a5a; stroke-width: 1.5; }
+    .node  { fill: #2a2a2a; stroke: #8c8c8c; stroke-width: 1.5; }
+    .group { fill: none; stroke: #5a5a5a; stroke-width: 1.4; stroke-dasharray: 7 5; }
+    .flow  { fill: none; stroke: #9a9a9a; stroke-width: 1.6; marker-end: url(#arrow); }
+    .dflow { fill: none; stroke: #9a9a9a; stroke-width: 1.6; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    .line  { fill: none; stroke: #9a9a9a; stroke-width: 1.6; }
+    .t     { fill: #e8e8e8; font-size: 18px; text-anchor: middle; dominant-baseline: middle; }
+    .t-sub { fill: #a0a0a0; font-size: 14px; text-anchor: middle; dominant-baseline: middle; }
+    .lbl   { fill: #a0a0a0; font-size: 14px; font-style: italic; }
+    .sym   { fill: #e8e8e8; font-size: 16px; font-style: italic; text-anchor: middle; dominant-baseline: middle; }
+  </style>
+
+  <!-- ===== Offline parameter identification ===== -->
+  <rect class="group" x="8" y="8" width="944" height="240" rx="8"/>
+  <text class="lbl" x="24" y="34">Offline parameter identification</text>
+
+  <rect class="box" x="28" y="112" width="130" height="64" rx="4"/>
+  <text class="t" x="93" y="134">Open-loop</text>
+  <text class="t-sub" x="93" y="157">test data</text>
+
+  <!-- split into rigid-body (RLS) and flexible (OKID/ERA) branches -->
+  <path class="line" d="M158,144 H176"/>
+  <path class="flow" d="M176,144 V84 H200"/>
+  <path class="flow" d="M176,144 V204 H200"/>
+
+  <!-- rigid-body branch -->
+  <rect class="box" x="200" y="49" width="140" height="70" rx="4"/>
+  <text class="t" x="270" y="68">RLS</text>
+  <text class="t-sub" x="270" y="90">Recursive</text>
+  <text class="t-sub" x="270" y="106">least squares</text>
+  <path class="flow" d="M340,84 H370"/>
+
+  <rect class="box" x="370" y="56" width="210" height="56" rx="4"/>
+  <text class="t" x="475" y="76">Rigid-body</text>
+  <text class="t-sub" x="475" y="98">parameters (J)</text>
+  <path class="flow" d="M580,84 H856 V120"/>
+
+  <!-- flexible branch -->
+  <rect class="box" x="200" y="169" width="140" height="70" rx="4"/>
+  <text class="t" x="270" y="188">OKID</text>
+  <text class="t-sub" x="270" y="210">Observer/Kalman</text>
+  <text class="t-sub" x="270" y="226">filter ID</text>
+  <path class="flow" d="M340,204 H362"/>
+
+  <rect class="box" x="362" y="176" width="110" height="56" rx="4"/>
+  <text class="t" x="417" y="196">Markov</text>
+  <text class="t-sub" x="417" y="218">parameters</text>
+  <path class="flow" d="M472,204 H494"/>
+
+  <rect class="box" x="494" y="176" width="96" height="56" rx="4"/>
+  <text class="t" x="542" y="196">ERA</text>
+  <text class="t-sub" x="542" y="218">(Hankel)</text>
+  <path class="flow" d="M590,204 H612"/>
+
+  <rect class="box" x="612" y="176" width="134" height="56" rx="4"/>
+  <text class="t" x="679" y="196">Flexible</text>
+  <text class="t-sub" x="679" y="218">modes (ωᵢ, ζᵢ)</text>
+  <path class="flow" d="M746,204 H776"/>
+
+  <!-- combined model -->
+  <rect class="box" x="776" y="120" width="160" height="110" rx="4"/>
+  <text class="t" x="856" y="150">Rigid–flexible</text>
+  <text class="t" x="856" y="175">state-space</text>
+  <text class="t" x="856" y="200">model</text>
+
+  <!-- model hand-off to controller design -->
+  <path class="dflow" d="M856,230 V268 H270 V324"/>
+  <text class="lbl" x="286" y="290">model used for controller design</text>
+
+  <!-- ===== Closed-loop attitude control ===== -->
+  <rect class="group" x="8" y="304" width="944" height="206" rx="8"/>
+  <text class="lbl" x="24" y="496">Closed-loop attitude control (in orbit)</text>
+
+  <text class="sym" x="36" y="352">θ<tspan font-size="12" dy="5">ref</tspan></text>
+  <path class="flow" d="M60,352 H96"/>
+
+  <circle class="node" cx="110" cy="352" r="14"/>
+  <text class="t-sub" x="86" y="336">+</text>
+  <text class="t-sub" x="94" y="384">−</text>
+
+  <path class="flow" d="M124,352 H170"/>
+  <text class="sym" x="146" y="338">e</text>
+
+  <rect class="box" x="170" y="324" width="200" height="56" rx="4"/>
+  <text class="t" x="270" y="344">Controller</text>
+  <text class="t-sub" x="270" y="366">(SMC/RBFNN)</text>
+
+  <path class="flow" d="M370,352 H460"/>
+  <text class="sym" x="414" y="338">τ<tspan font-size="12" dy="5">c</tspan></text>
+
+  <rect class="box" x="460" y="324" width="200" height="56" rx="4"/>
+  <text class="t" x="560" y="344">Actuator</text>
+  <text class="t-sub" x="560" y="366">(reaction wheel)</text>
+
+  <path class="flow" d="M660,352 H750"/>
+
+  <rect class="box" x="750" y="324" width="180" height="56" rx="4"/>
+  <text class="t" x="840" y="344">Satellite</text>
+  <text class="t-sub" x="840" y="366">(hub + panels)</text>
+
+  <!-- feedback path -->
+  <path class="flow" d="M840,380 V448 H660"/>
+  <text class="sym" x="856" y="416">θ</text>
+
+  <rect class="box" x="460" y="420" width="200" height="56" rx="4"/>
+  <text class="t" x="560" y="440">Sensor +</text>
+  <text class="t-sub" x="560" y="462">Kalman filter</text>
+
+  <path class="flow" d="M460,448 H110 V366"/>
+  <text class="sym" x="126" y="420">θ̂</text>
+</svg>

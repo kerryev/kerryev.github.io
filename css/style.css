@@ -33,7 +33,7 @@
   --accent-dark: #8c8c8c;
 
   --radius: 4px;
-  --content-width: 1400px;
+  --content-width: 1500px;
   /* swap to 'IBM Plex Sans', system-ui, sans-serif (and update the @import) for a sans look */
   --font: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -642,6 +642,8 @@ main.project-detail-page {
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
+  position: relative;
+  min-height: 240px;
 }
 
 .format1-hero img {
@@ -649,6 +651,9 @@ main.project-detail-page {
   height: 100%;
   object-fit: cover;
   display: block;
+  /* absolute so the photo fills the intro's height instead of setting it */
+  position: absolute;
+  inset: 0;
 }
 
 .intro-collab-card {
@@ -853,6 +858,15 @@ main.project-detail-page {
   font-weight: 700;
 }
 
+/* sectionTitle `number` (fixed label, e.g. "1." or "2.1") and `noNumber` */
+.format1-section.section-title-divider h2[data-number]::before {
+  content: attr(data-number) " ";
+}
+
+.format1-section.section-title-divider h2.no-number::before {
+  content: none;
+}
+
 /* threeColumn card flagged `current: true` (e.g. the active timeline phase) */
 .column-item.column-item-current {
   border: 2px solid #b8a878;
@@ -956,7 +970,7 @@ main.project-detail-page {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;   /* text card grows to the photo's height */
 }
 
 .split-content-reverse .split-text {
@@ -1012,6 +1026,11 @@ main.project-detail-page {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+/* last card in a stack fills the leftover height beside the photo */
+.split-text-stack > .split-text:last-child {
+  flex: 1;
 }
 
 .split-photo {
@@ -1079,6 +1098,202 @@ main.project-detail-page {
 .three-column-section h3 {
   width: 100%;
   margin-bottom: 16px;
+}
+
+/* threeColumn `flat`: no card boxes inside the section panel */
+.three-column-section.flat .column-item,
+.three-column-section.flat .column-diagram {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.three-column-section.flat .column-diagram {
+  margin-bottom: 0;
+}
+
+/* threeColumn `popup`: each card opens its details in a modal */
+.column-item.column-item-popup {
+  padding: 0;
+  transition: border-color 0.2s ease;
+}
+
+.column-item-popup:hover {
+  border-color: var(--accent);
+}
+
+.popup-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.popup-hint {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+.popup-trigger:hover .popup-hint,
+.popup-trigger:hover h4 {
+  color: var(--accent);
+}
+
+.popup-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  background: var(--panel-header-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+}
+
+.popup-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.popup-body {
+  position: relative;
+  padding: 28px 24px 24px;
+}
+
+.popup-body h4 {
+  font-size: 1.2rem;
+  margin: 0 32px 8px 0;
+  color: var(--text-primary);
+}
+
+.popup-date {
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+  margin: 0 0 14px 0;
+}
+
+.popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.popup-close:hover {
+  color: var(--accent);
+}
+
+/* threeColumn `stretchLastCard`: last card in a stack fills down to the row's bottom */
+.three-column-section.stretch-last-card .column-item-stack > .column-item:last-child {
+  flex: 1;
+}
+
+/* threeColumn `intro` text above the columns */
+.three-column-section > .section-description {
+  margin-bottom: 22px;
+}
+
+/* row holding the optional `introLink` box beside the intro drop-down;
+   stretch keeps the link box the same height when the drop-down opens */
+.intro-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.intro-link-box {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  background: var(--panel-header-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 700px) {
+  .intro-row {
+    flex-direction: column;
+  }
+}
+
+/* threeColumn `introDropdown`: two-line preview of the intro, expands on click */
+.intro-dropdown {
+  flex: 1;
+  min-width: 0;
+  background: var(--panel-header-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+
+.intro-dropdown summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 16px;
+}
+
+.intro-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.intro-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.intro-dropdown .intro-preview {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+.intro-dropdown[open] .intro-preview {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.intro-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+.intro-more::after {
+  content: "Read more ▾";
+}
+
+.intro-dropdown[open] .intro-more::after {
+  content: "Show less ▴";
+}
+
+.intro-dropdown summary:hover .intro-more,
+.intro-dropdown summary:hover .intro-label {
+  color: var(--accent);
 }
 
 .three-column-section .section-skills {
@@ -1219,6 +1434,62 @@ main.project-detail-page {
   object-fit: contain;
   display: block;
   border-radius: var(--radius);
+}
+
+/* threeColumn `photoCard`: image keeps its own aspect ratio */
+.column-photo-card.natural {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.column-photo-card.natural img {
+  height: auto;
+}
+
+/* `photoCard.fill`: stretches to the row height set by the other column */
+.column-photo-card.fill {
+  position: relative;
+  min-height: 0;
+}
+
+.column-photo-card.fill img {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+}
+
+/* threeColumn `slideshow`: carousel filling the column height */
+.column-carousel {
+  height: 100%;
+  min-height: 380px;
+  background: var(--panel-header-bg);
+}
+
+.column-carousel .carousel-slides {
+  position: absolute;
+  inset: 12px;
+}
+
+.column-carousel .carousel-slide.active {
+  height: 100%;
+}
+
+.column-carousel .carousel-slide img {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 960px) {
+  .column-photo-card.fill {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+}
+
+/* threeColumn `gridColumns`: custom column ratio, e.g. "1.2fr 1fr" */
+.three-column-grid.custom-cols {
+  grid-template-columns: var(--grid-cols);
 }
 
 /* Two Photo Comparison Section */
@@ -1603,6 +1874,12 @@ main.project-detail-page {
     gap: 24px;
   }
 
+  /* stacked: no text beside the photo to size it, so give it a shape */
+  .format1-hero {
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+
   .split-content {
     grid-template-columns: 1fr;
   }
@@ -1743,7 +2020,8 @@ main.project-detail-page {
   }
 
   .three-column-grid.wide-first,
-  .three-column-grid.wide-first-slight {
+  .three-column-grid.wide-first-slight,
+  .three-column-grid.custom-cols {
     grid-template-columns: 1fr;
   }
 
