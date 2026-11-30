@@ -10,7 +10,8 @@ function renderHeader(activePage) {
   const nav = [
     { href: "index.html", icon: "", label: "Home", key: "home" },
     { href: "index.html#portfolio", icon: "", label: "Project Portfolio", key: "portfolio" },
-    { href: "resume.html", icon: "", label: "Resume", key: "resume" },
+    // Resume link hidden for now — uncomment to restore.
+    // { href: "resume.html", icon: "", label: "Resume", key: "resume" },
     { href: SITE.meta.linkedin, icon: "", label: "LinkedIn", key: "linkedin", plain: true },
     { href: "mailto:" + SITE.meta.email, icon: "", label: "Email Me", key: "email", plain: true },
   ];
@@ -27,9 +28,29 @@ function renderHeader(activePage) {
           </a>
         `).join("")}
       </nav>
-      <span class="last-updated">Last Updated: ${SITE.meta.lastUpdated}</span>
+      <div class="header-meta">
+        <button type="button" class="theme-toggle" id="theme-toggle"></button>
+        <span class="last-updated">Last updated: ${SITE.meta.lastUpdated}</span>
+      </div>
     </header>
   `;
+
+  const toggle = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const ICON_MOON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`;
+  const ICON_SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>`;
+  const sync = () => {
+    const light = root.dataset.theme === "light";
+    // label shows the mode you'd switch to: moon = dark, sun = light
+    toggle.innerHTML = light ? `${ICON_MOON}<span>Dark mode</span>` : `${ICON_SUN}<span>Light mode</span>`;
+    toggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  };
+  sync();
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    sync();
+  });
 }
 
 function renderFooter() {

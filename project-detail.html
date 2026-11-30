@@ -6,6 +6,7 @@
 <title>Project | Evan Kerr</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<script>/* apply saved theme (or system setting) before the page draws */try{var t=localStorage.getItem("theme");}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");</script>
 </head>
 <body>
 
@@ -286,7 +287,7 @@
                       return `
                     <div class="column-item column-item-popup ${col.current ? "column-item-current" : ""}">
                       <button type="button" class="popup-trigger" onclick="this.nextElementSibling.showModal()">
-                        ${col.current ? `<div class="current-badge">● Currently working on</div>` : ""}
+                        
                         ${titleHtml}
                         ${col.description ? `<p>${col.description}</p>` : ""}
                         <span class="popup-hint">View details +</span>
@@ -321,7 +322,7 @@
                       ? `<div class="column-title-bubble ${col.bigHeading ? "large" : ""}">${col.heading}</div>`
                       : `<h4 class="${col.number ? "column-heading-numbered" : ""} ${col.bigHeading ? "column-heading-large" : ""}">${col.number ? `<span class="column-number">${col.number}</span>` : ""}${col.heading}</h4>`;
                     const textHtml = `
-                      ${col.current ? `<div class="current-badge">● Currently working on</div>` : ""}
+                      
                       ${headingHtml}
                       ${col.description ? `<p>${col.description}</p>` : ""}
                       ${col.bullets ? `<ul class="bullet-list">${col.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
@@ -337,11 +338,8 @@
                     </div>
                   `;
                   };
-            return `
-              <div class="format1-section three-column-section ${section.flat ? "flat" : ""} ${section.stretchLastCard ? "stretch-last-card" : ""}">
-                ${section.title ? `<h3>${section.title}</h3>` : ""}
-                ${section.intro && section.introDropdown ? `
-                  <div class="intro-row">
+            const introHtml = section.intro && section.introDropdown ? `
+                  <div class="intro-row ${section.introSide ? "intro-row-side" : ""}">
                   ${section.introLink ? `
                     <div class="intro-link-box">
                       <a href="${section.introLink.href}" class="document-link" target="_blank" rel="noopener">↓ ${section.introLink.text}</a>
@@ -355,14 +353,21 @@
                     </summary>
                   </details>
                   </div>
-                ` : section.intro ? `<p class="section-description">${section.intro}</p>` : ""}
+                ` : section.intro ? `<p class="section-description">${section.intro}</p>` : "";
+            const gridHtml = `
                 <div class="three-column-grid cols-${section.columns.length} ${section.wideFirstColumn ? "wide-first" : ""} ${section.slightlyWideFirst ? "wide-first-slight" : ""} ${section.gridColumns ? "custom-cols" : ""}" ${section.gridColumns ? `style="--grid-cols: ${section.gridColumns}"` : ""}>
                   ${section.columns.map(renderCol).join("")}
-                </div>
+                </div>`;
+            return `
+              <div class="format1-section three-column-section ${section.flat ? "flat" : ""} ${section.stretchLastCard ? "stretch-last-card" : ""}">
+                ${section.title ? `<h3>${section.title}</h3>` : ""}
+                ${section.introSide
+                  ? `<div class="intro-side-layout">${gridHtml}${introHtml}</div>`
+                  : `${introHtml}${gridHtml}`}
                 ${section.skills ? `
                   <div class="section-skills">
-                    <span class="skills-label">Techniques Used</span>
                     <div class="tag-row">
+                      <span class="skills-label">Techniques used:</span>
                       ${section.skills.map(skill => {
                         const c = colorForTag(skill);
                         return `<span class="tag-pill" style="background-color: ${c.bg}; color: ${c.fg}">${skill}</span>`;
@@ -515,8 +520,7 @@
               </div>
               ${fmt.collaboration ? `
                 <div class="intro-collab-card">
-                  <div class="collab-label">In Collaboration With</div>
-                  <div class="collab-partner">${fmt.collaboration.partner}</div>
+                  <p class="collab-line">In collaboration with <span class="collab-partner">${fmt.collaboration.partner}</span></p>
                   ${fmt.collaboration.note ? `<p class="collab-note">${fmt.collaboration.note}</p>` : ""}
                 </div>
               ` : ""}
@@ -682,6 +686,17 @@
   }
   
   renderProjectDetail();
+
+  /* `introSide` sections: while collapsed, the PDF link + overview column is
+     sized to the height of the content on its left (e.g. the flowchart).
+     ResizeObserver re-measures when the image loads or the window resizes. */
+  document.querySelectorAll(".intro-side-layout").forEach(layout => {
+    const grid = layout.querySelector(".three-column-grid");
+    if (!grid || !window.ResizeObserver) return;
+    new ResizeObserver(() => {
+      layout.style.setProperty("--side-height", grid.offsetHeight + "px");
+    }).observe(grid);
+  });
 </script>
 </body>
 </html>

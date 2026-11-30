@@ -90,7 +90,7 @@ const SITE = {
       icon: "",
       title: "Conforming Pneumatic End Effector",
       image: "images/Conforming Pneumatic End Effector/portfolio1.png",
-      tags: ["DESIGN, BUILD & TEST", "ANALYSIS (FEA/CFD)", "AUTOMOTIVE"],
+      tags: ["Design, Build & Test", "Analysis (FEA/CFD)", "Automotive"],
       summary: "DFMA-driven pneumatic gripper design for an automotive assembly line.",
       details: "Designed an adaptive pneumatic end effector in collaboration with Honda of Canada Manufacturing (HCM) to alleviate shortcomings in the plant's existing lift assist systems. I was primarily involved with the mechanical design/analysis and manufacturing of the mechanical gripper assembly. The development of the mechanical gripper is displayed here.",
       link: "",
@@ -283,7 +283,7 @@ const SITE = {
       icon: "",
       title: "Wind Tunnel Turbulence Intensity Characterization",
       image: "images/Conforming Pneumatic End Effector/portfolio2.png",
-      tags: ["RESEARCH", "DOE", "SENSING & DATA ANALYSIS", "AERODYNAMICS"],
+      tags: ["Research", "DOE", "Sensing & Data Analysis", "Aerodynamics"],
       details: "Conducted a designed experiment (DOE) to characterize turbulence intensity across a wind tunnel test section using an Arduino-based data acquisition setup. Completed data analysis using filtration techniques in MATLAB.",
       link: "",
       format: "format1",
@@ -478,7 +478,7 @@ const SITE = {
       icon: "",
       title: "Industrial Wrench Profile Optimization",
       image: "images/Industrial Wrench Profile Optimization/portfolio3.png",
-      tags: ["ANALYSIS (FEA/CFD)"],
+      tags: ["Analysis (FEA/CFD)"],
       summary: "Topology-informed profile optimization of an industrial wrench under load.",
       detail: "",
       link: "",
@@ -617,7 +617,7 @@ const SITE = {
       icon: "",
       title: "Spoiler Downforce Optimization",
       image: "images/portfolio5.png",
-      tags: ["ANALYSIS (FEA/CFD)"],
+      tags: ["Analysis (FEA/CFD)"],
       summary: "Starting July 2026",
       details: "Parametric CAD model of a rear spoiler, iterated against CFD-predicted downforce and drag coefficients across angle-of-attack sweeps. FEA used to confirm the optimized profile meets stiffness requirements under aerodynamic loading.",
       link: "",
@@ -629,7 +629,7 @@ const SITE = {
       icon: "",
       title: "Structural-Attitude Coupling in Flexible CubeSAT Control",
       image: "images/Structural-Attitude Coupling in Flexible CubeSAT Control/Screenshot 2026-10-25 164404.png",
-      tags: ["IN PROGRESS", "RESEARCH", "SENSING & DATA ANALYSIS"],
+      tags: ["In Progress", "Research", "Sensing & Data Analysis"],
       summary: "Starting September 2026",
       details: "This project involves both the research and experimentation of flexible satellite control systems. My research focuses on the characterization of modal behavior and dynamic response parameters due to the addition of solar panels to a pre-existing CubeSAT design.",
       link: "",
@@ -660,7 +660,7 @@ const SITE = {
             popup: true,   // click a phase to open its details in a pop-up
             columns: [
               {
-                number: "01",
+                number: "Stage 1",
                 heading: "Literature Survey",
                 description: "Sept/Oct 2026",
                 bullets: [
@@ -670,8 +670,7 @@ const SITE = {
                 docLink: { href: "pdf/survey_final.pdf", text: "View Literature Survey (PDF)" },
               },
               {
-                number: "02",
-                current: true,   // highlights this phase as the one in progress
+                number: "Stage 2",
                 heading: "Mounting Design",
                 description: "Oct/Nov 2026",
                 bullets: [
@@ -681,7 +680,8 @@ const SITE = {
                 ]
               },
               {
-                number: "03",
+                number: "Stage 3",
+                current: true,   // highlights this phase as the one in progress
                 heading: "Testing & Analysis",
                 description: "Nov/Dec 2026",
                 bullets: [
@@ -697,15 +697,16 @@ const SITE = {
           {
             type: "sectionTitle",
             title: "Offline Parameter Identification Modeling Workflow & Closed-Loop Design Integration - Results of Literature Survey",
-            number: "1."   // matches timeline phase 01
+            number: "1."   // matches timeline Stage 1
           },
           {
             type: "threeColumn",
             flat: true,   // no inner card boxes
             // overview text, shown in a drop-down at the top of this section
             introDropdown: "Section Overview",
-            introLink: { href: "pdf/survey_final.pdf", text: "View Literature Survey (PDF)" },   // box to the left of the overview
-            intro: "This section outlines both offline and closed-loop methods for flexible satellite control as outlined in my literature survey (link above). Offline, open-loop tests are used to determine dynamic parameters corresponding to both the rigid components of the design (the base of the CubeSAT), and flexible components (solar panels). Researched closed-loop control methods include the SMC (Sliding Mode Controller), RBFNN (Radial Basis Function Neural Network) to model non-linear system dynamics and disturbance torques. These methods communicate with the reaction wheel to adjust the satellite attitude setpoint and prevent oscillation.",
+            introLink: { href: "pdf/survey_final.pdf", text: "View Literature Survey (PDF)" },   // box above the overview
+            introSide: true,   // PDF link + overview in a column to the right of the flowchart
+            intro: "This section outlines both offline and closed-loop methods for flexible satellite control as outlined in my literature survey (linked above). Offline, open-loop tests are used to determine dynamic parameters corresponding to both the rigid components of the design (the base of the CubeSAT), and flexible components (solar panels). Researched closed-loop control methods include the SMC (Sliding Mode Controller), RBFNN (Radial Basis Function Neural Network) to model non-linear system dynamics and disturbance torques. These methods communicate with the reaction wheel to adjust the satellite attitude setpoint and prevent oscillation.",
             columns: [
               {
                 // full width so the chart is large enough to read
@@ -723,7 +724,7 @@ const SITE = {
           {
             type: "sectionTitle",
             title: "Mounting Design Concepts",
-            number: "2.1"   // under timeline phase 02
+            number: "2.1"   // under timeline Stage 2
           },
           {
             type: "threeColumn",
@@ -822,7 +823,7 @@ const SITE = {
       icon: "",
       title: "Other FEA/CFD Studies",
       image: "",
-      tags: ["ANALYSIS (FEA/CFD)"],
+      tags: ["Analysis (FEA/CFD)"],
       summary: "A running collection of smaller FEA/CFD studies and coursework.",
       details: "Smaller, self-contained studies that don't warrant their own card yet — add new sub-projects here as they're finished, or split one out into its own card later.",
       link: "",
@@ -852,14 +853,14 @@ const SITE = {
    look broken.
    ----------------------------------------------------------------------- */
 const TAG_COLORS = {
-  "DESIGN, BUILD & TEST": { bg: "#522019", fg: "#d1d8df" },
-  AUTOMOTIVE:   { bg: "#1e3a52", fg: "#d1d8df" },
-  "ANALYSIS (FEA/CFD)":    { bg: "#24443f", fg: "#d1d8df" },
-  "SENSING & DATA ANALYSIS":   { bg: "#441c2f", fg: "#d1d8df" },
+  "Design, Build & Test": { bg: "#522019", fg: "#d1d8df" },
+  Automotive:   { bg: "#1e3a52", fg: "#d1d8df" },
+  "Analysis (FEA/CFD)":    { bg: "#24443f", fg: "#d1d8df" },
+  "Sensing & Data Analysis":   { bg: "#441c2f", fg: "#d1d8df" },
   DOE:       { bg: "#141f2b", fg: "#ffffff" },
-  AERODYNAMICS: { bg: "#1b3a4b", fg: "#d1d8df" },
-  "IN PROGRESS": { bg: "#3a3526", fg: "#e0d8c0" },
-  RESEARCH:     { bg: "#2f2b3a", fg: "#d1d8df" },
+  Aerodynamics: { bg: "#1b3a4b", fg: "#d1d8df" },
+  "In Progress": { bg: "#3a3526", fg: "#e0d8c0" },
+  Research:     { bg: "#2f2b3a", fg: "#d1d8df" },
 
 };
 

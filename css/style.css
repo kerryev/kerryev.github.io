@@ -13,14 +13,14 @@
 
 :root {
   /* base surfaces */
-  --bg: #0f0f0f;
-  --bg-grid-line: transparent;
-  --panel-bg: #1a1a1a;
-  --panel-header-bg: #252525;
-  --panel-border: #333333;
-  --divider: #2a2a2a;
-  --card-bg: #181818;
-  --note-bg: #1a1a1a;
+  --bg: #181818;   /* very dark grey, not black */
+  --box-bg: #1c1c1c;   /* every box uses this one colour */
+  --panel-bg: var(--box-bg);
+  --panel-header-bg: var(--box-bg);
+  --panel-border: #3a3a3a;
+  --divider: #323232;
+  --card-bg: var(--box-bg);
+  --note-bg: var(--box-bg);
 
   /* text */
   --text-primary: #e8e8e8;
@@ -32,10 +32,79 @@
   --accent: #c4c4c4;
   --accent-dark: #8c8c8c;
 
+  /* misc surfaces */
+  --header-grad-a: var(--box-bg);
+  --header-grad-b: var(--box-bg);
+  --glass-bg: var(--box-bg);
+  --glass-border: rgba(70, 70, 70, 0.5);
+  --link-underline: rgba(196, 196, 196, 0.35);
+  --thumb-bg: var(--box-bg);
+  --button-hover: #dcdcdc;
+  --title-divider-bg: rgba(255, 255, 255, 0.04);
+  --nav-hover-bg: rgba(255, 255, 255, 0.06);
+  --shadow: rgba(0, 0, 0, 0.4);
+
+  /* status colours */
+  --current-border: #b8a878;
+  --current-bg: var(--box-bg);   /* current stage keeps only its yellow outline */
+  --current-badge-bg: #3a3526;
+  --current-badge-fg: #e0d8c0;
+  --good-border: rgba(110, 190, 130, 0.45);
+  --good-bg: rgba(110, 190, 130, 0.12);
+  --good-fg: #a8dcb4;
+  --bad-bg: rgba(210, 90, 90, 0.14);
+  --bad-fg: #e29b9b;
+
   --radius: 4px;
   --content-width: 1500px;
   /* swap to 'IBM Plex Sans', system-ui, sans-serif (and update the @import) for a sans look */
   --font: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+/* Light theme — set by the toggle in the header (or the visitor's system
+   setting on first visit). Only the colours change. */
+:root[data-theme="light"] {
+  --bg: #f1f1ef;
+  --box-bg: #ffffff;
+  --panel-bg: var(--box-bg);
+  --panel-header-bg: var(--box-bg);
+  --panel-border: #d2d2d0;
+  --divider: #e0e0de;
+  --card-bg: var(--box-bg);
+  --note-bg: var(--box-bg);
+
+  --text-primary: #1b1b1b;
+  --text-secondary: #474747;
+  --text-tertiary: #6b6b6b;
+  --text-placeholder: #8a8a8a;
+
+  --accent: #2b2b2b;
+  --accent-dark: #5a5a5a;
+
+  --header-grad-a: var(--box-bg);
+  --header-grad-b: var(--box-bg);
+  --glass-bg: var(--box-bg);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --link-underline: rgba(0, 0, 0, 0.3);
+  --thumb-bg: var(--box-bg);
+  --button-hover: #4a4a4a;
+  --title-divider-bg: rgba(0, 0, 0, 0.03);
+  --nav-hover-bg: rgba(0, 0, 0, 0.05);
+  --shadow: rgba(0, 0, 0, 0.15);
+
+  --current-border: #a8915a;
+  --current-bg: var(--box-bg);
+  --current-badge-bg: #ebe1c4;
+  --current-badge-fg: #574719;
+  --good-border: rgba(40, 140, 70, 0.4);
+  --good-bg: rgba(40, 140, 70, 0.1);
+  --good-fg: #1e6a34;
+  --bad-bg: rgba(200, 60, 60, 0.1);
+  --bad-fg: #9a2b2b;
+
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -57,7 +126,7 @@ body {
 a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(139, 151, 160, 0.4);
+  text-decoration-color: var(--link-underline);
   text-underline-offset: 2px;
 }
 a:hover { 
@@ -87,10 +156,10 @@ img { max-width: 100%; display: block; }
 .site-header {
   padding: 34px 24px 28px;
   position: relative;
-  border: 1px solid rgba(51, 51, 51, 0.5);
+  border: 1px solid var(--glass-border);
   border-top: none;
-  background: linear-gradient(135deg, #1a1a1a 0%, #222222 100%);
-  border-radius: 0 0 8px 8px;
+  background: linear-gradient(135deg, var(--header-grad-a) 0%, var(--header-grad-b) 100%);
+  border-radius: 0 0 var(--radius) var(--radius);
 }
 
 .site-title,
@@ -135,19 +204,54 @@ img { max-width: 100%; display: block; }
 }
 .site-nav .plain-link {
   text-decoration: underline;
-  text-decoration-color: rgba(196, 196, 196, 0.35);
+  text-decoration-color: var(--link-underline);
+}
+
+.header-meta {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .last-updated {
-  position: absolute;
-  top: 28px;
-  right: 24px;
   font-size: 0.82rem;
   color: var(--text-tertiary);
 }
 
+.theme-toggle {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 @media (max-width: 720px) {
-  .last-updated { position: static; display: block; margin-top: 10px; }
+  .header-meta { position: static; margin-top: 12px; flex-wrap: wrap; }
 }
 
 main {
@@ -161,9 +265,9 @@ main {
    --------------------------------------------------------------------- */
 .panel {
   margin-bottom: 18px;
-  background: rgba(26, 26, 26, 0.6);
-  border: 1px solid rgba(51, 51, 51, 0.5);
-  border-radius: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -288,19 +392,19 @@ main {
 
 .note-box {
   margin-top: 16px;
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
+  background: transparent;
+  border: none;
   border-radius: var(--radius);
-  padding: 12px 14px;
+  padding: 0;
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
 .skill-group {
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
-  border-radius: 8px;
-  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0;
   margin-bottom: 10px;
   display: flex;
   flex-direction: column;
@@ -311,8 +415,6 @@ main {
   font-weight: 700;
   font-size: 0.95rem;
   margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 .skill-group .bullet-list {
   flex-grow: 1;
@@ -345,10 +447,10 @@ main {
 .home-portfolio {
   margin-top: 10px;
   scroll-margin-top: 24px;
-  background: rgba(26, 26, 26, 0.6);
-  border: 1px solid rgba(51, 51, 51, 0.5);
-  border-radius: 8px;
-  padding: 20px 22px 24px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0;
 }
 .home-portfolio-title {
   margin: 0 0 16px;
@@ -356,7 +458,7 @@ main {
   font-weight: 700;
 }
 @media (max-width: 720px) {
-  .home-portfolio { padding: 14px 12px 16px; }
+  .home-portfolio { padding: 0; }
 }
 
 .gallery-grid {
@@ -389,7 +491,7 @@ main {
 .thumb {
   height: 200px;
   position: relative;
-  background-color: #161616;
+  background-color: var(--thumb-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -403,9 +505,7 @@ main {
   bottom: 6px;
   right: 8px;
   font-size: 0.65rem;
-  letter-spacing: 0.06em;
   color: var(--text-tertiary);
-  text-transform: uppercase;
 }
 
 .card-body { padding: 10px 12px 12px; }
@@ -421,7 +521,7 @@ main {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   letter-spacing: 0.02em;
 }
 
@@ -470,7 +570,7 @@ main {
 
 .resume-canvas-wrap canvas {
   max-width: 100%;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 24px var(--shadow);
 }
 
 .resume-fallback-msg {
@@ -558,7 +658,7 @@ main {
 }
 
 .detail-link a:hover {
-  background: #dcdcdc;
+  background: var(--button-hover);
   text-decoration: none;
 }
 
@@ -663,16 +763,15 @@ main.project-detail-page {
   padding: 14px 20px;
 }
 
-.collab-label {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-  margin-bottom: 4px;
+/* one plain sentence: "In collaboration with <partner>" */
+.collab-line {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
 .collab-partner {
-  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -769,9 +868,9 @@ main.project-detail-page {
 }
 
 .format1-section {
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
-  padding: 24px;
+  background: transparent;
+  border: none;
+  padding: 0;
   border-radius: var(--radius);
 }
 
@@ -821,7 +920,7 @@ main.project-detail-page {
   margin-bottom: 20px;
   padding: 16px 20px;
   border: 2px solid var(--accent);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--title-divider-bg);
   border-radius: var(--radius);
 }
 
@@ -869,16 +968,16 @@ main.project-detail-page {
 
 /* threeColumn card flagged `current: true` (e.g. the active timeline phase) */
 .column-item.column-item-current {
-  border: 2px solid #b8a878;
-  background: #2a2720;
+  border: 2px solid var(--current-border);
+  background: var(--current-bg);
 }
 .current-badge {
   display: inline-block;
   margin-bottom: 10px;
   padding: 3px 8px;
-  border-radius: 999px;
-  background: #3a3526;
-  color: #e0d8c0;
+  border-radius: var(--radius);
+  background: var(--current-badge-bg);
+  color: var(--current-badge-fg);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -891,25 +990,24 @@ main.project-detail-page {
 
 .column-title-bubble.large {
   font-size: 1.15rem;
-  padding: 7px 18px;
 }
 
 /* threeColumn card `diagram` (full-width figure) and `result` (green check box) */
 .column-diagram {
   margin: 14px 0;
-  padding: 8px;
-  background: var(--card-bg);
-  border: 1px solid var(--panel-border);
+  padding: 0;
+  background: transparent;
+  border: none;
   border-radius: var(--radius);
 }
 .column-diagram img { display: block; width: 100%; height: auto; }
 .column-result {
   margin-top: 10px;
   padding: 8px 12px;
-  border: 1px solid rgba(110, 190, 130, 0.45);
-  background: rgba(110, 190, 130, 0.1);
+  border: 1px solid var(--good-border);
+  background: var(--good-bg);
   border-radius: var(--radius);
-  color: #b9e3c3;
+  color: var(--good-fg);
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -1230,6 +1328,77 @@ main.project-detail-page {
   }
 }
 
+/* threeColumn `introSide`: columns on the left, PDF link + overview stacked
+   in a narrower column on the right (overview starts expanded) */
+.intro-side-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 16px;
+  align-items: start;
+}
+
+.intro-row.intro-row-side {
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.intro-row-side .intro-link-box {
+  justify-content: flex-start;
+}
+
+/* collapsed: column matches the left side's height (--side-height set in JS);
+   the preview fills whatever space is left and fades out at the bottom */
+.intro-side-layout:has(.intro-dropdown:not([open])) .intro-row-side {
+  height: var(--side-height, auto);
+}
+
+.intro-row-side .intro-dropdown:not([open]) {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-row-side .intro-dropdown:not([open]) summary {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-row-side .intro-dropdown:not([open]) .intro-preview {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent);
+}
+
+.intro-row-side .intro-more {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .intro-side-layout {
+    grid-template-columns: 1fr;
+  }
+  /* on narrow screens, show the overview above the columns, and go back
+     to the normal two-line preview instead of matching the image height */
+  .intro-side-layout .intro-row-side {
+    order: -1;
+    height: auto !important;
+  }
+  .intro-row-side .intro-dropdown:not([open]) .intro-preview {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+}
+
 /* threeColumn `introDropdown`: two-line preview of the intro, expands on click */
 .intro-dropdown {
   flex: 1;
@@ -1302,13 +1471,13 @@ main.project-detail-page {
   border-top: 1px solid var(--divider);
 }
 
+/* sits inline at the start of the tag row, same size as body text */
 .three-column-section .skills-label {
-  display: block;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-tertiary);
-  margin-bottom: 10px;
+  align-self: center;
+  margin-right: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .three-column-grid {
@@ -1354,9 +1523,9 @@ main.project-detail-page {
 }
 
 .column-number {
-  font-size: 1.4rem;
+  font-size: 1em;   /* same size as the heading next to it ("Stage 1  Literature Survey") */
   font-weight: 700;
-  line-height: 1;
+  white-space: nowrap;
   color: var(--accent-dark);
 }
 
@@ -1373,10 +1542,10 @@ main.project-detail-page {
 
 .column-title-bubble {
   display: inline-block;
-  background: var(--panel-header-bg);
-  border: 1px solid var(--panel-border);
-  border-radius: 999px;
-  padding: 6px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0;
   margin-bottom: 14px;
   font-size: 0.95rem;
   font-weight: 600;
@@ -1400,8 +1569,8 @@ main.project-detail-page {
   font-family: var(--font);
   font-size: 0.92rem;
   color: var(--accent);
-  background: var(--card-bg);
-  border: 1px solid var(--panel-border);
+  background: transparent;
+  border: none;
   border-radius: var(--radius);
   padding: 12px 14px;
   text-align: center;
@@ -1670,13 +1839,13 @@ main.project-detail-page {
 }
 
 .results-table td.highlight {
-  background: rgba(110, 190, 130, 0.14);
-  color: #9fd6ac;
+  background: var(--good-bg);
+  color: var(--good-fg);
 }
 
 .results-table td.highlight-bad {
-  background: rgba(210, 90, 90, 0.14);
-  color: #e29b9b;
+  background: var(--bad-bg);
+  color: var(--bad-fg);
 }
 
 /* Link Section */
@@ -1771,7 +1940,7 @@ main.project-detail-page {
   padding: 10px 12px;
   cursor: pointer;
   z-index: 10;
-  border-radius: 4px;
+  border-radius: var(--radius);
   transition: background 0.2s ease;
 }
 
@@ -2110,7 +2279,7 @@ main.project-detail-page {
   .site-nav a.active {
     color: var(--accent);
     border-color: var(--accent);
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--nav-hover-bg);
   }
   .site-nav a.active::after {
     color: var(--accent);
